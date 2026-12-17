@@ -755,9 +755,7 @@ def _cert_date_to_dt(date_str):
     """Convert ssl module's certificate date string to datetime (UTC)."""
     # Format: 'May 15 12:00:00 2025 GMT'
     try:
-        return datetime.strptime(date_str, "%b %d %H:%M:%S %Y %Z").replace(
-            tzinfo=UTC
-        )
+        return datetime.strptime(date_str, "%b %d %H:%M:%S %Y %Z").replace(tzinfo=UTC)
     except Exception:
         return None
 
@@ -1386,7 +1384,7 @@ def main():
         "meta",
         {
             "target": target,
-            "scan_time": datetime.utcnow().isoformat() + "Z",
+            "scan_time": datetime.now(UTC).replace(tzinfo=None).isoformat() + "Z",
             "modules": [],
         },
     )
@@ -1411,7 +1409,7 @@ def main():
     if args.retry > 1:
         print(f"  {BOLD}Retry   :{RESET} {args.retry} attempts on timeout")
     print(
-        f"  {BOLD}Started :{RESET} {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}"
+        f"  {BOLD}Started :{RESET} {datetime.now(UTC).replace(tzinfo=None).strftime('%Y-%m-%d %H:%M:%S UTC')}"
     )
 
     if want("tech"):
@@ -1475,7 +1473,7 @@ def main():
         # Save plain summary
         lines = [
             f"# web-recon-toolkit — {target}",
-            f"# Scan: {datetime.utcnow().isoformat()}Z",
+            f"# Scan: {datetime.now(UTC).replace(tzinfo=None).isoformat()}Z",
             "",
         ]
         for section, items in report.sections.items():
