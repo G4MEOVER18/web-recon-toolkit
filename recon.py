@@ -537,7 +537,6 @@ def _harvest_from(url, timeout, ua):
 
 def module_emails(target, timeout, ua, report):
     print(f"\n{BOLD}{CYAN}[*] Email Harvesting — {target}{RESET}")
-    hostname = extract_hostname(target)
 
     urls = [
         target,
@@ -678,7 +677,9 @@ WAYBACK_CDX = "http://web.archive.org/cdx/search/cdx?url={}/*&output=text&limit=
 
 def module_wayback(target, timeout, ua, report):
     print(f"\n{BOLD}{CYAN}[*] Wayback Machine — {target}{RESET}")
-    clean = target.lstrip("https://").lstrip("http://")
+    # removeprefix statt lstrip: lstrip entfernt eine Zeichenmenge, aus
+    # "https://shop.example" wurde so "op.example".
+    clean = target.removeprefix("https://").removeprefix("http://")
 
     # Snapshot availability
     avail_url = WAYBACK_AVAIL.format(urllib.parse.quote(clean))
@@ -686,10 +687,10 @@ def module_wayback(target, timeout, ua, report):
         _, _, body = http_get(avail_url, timeout=timeout, ua=ua)
         data = json.loads(body)
         snap = data.get("archived_snapshots", {}).get("closest", {})
-        if snap:
+        # "closest" kann auch einen nicht abrufbaren Snapshot liefern.
+        if snap and snap.get("available", False):
             ts = snap.get("timestamp", "")
             surl = snap.get("url", "")
-            avail = snap.get("available", False)
             dt = (
                 f"{ts[:4]}-{ts[4:6]}-{ts[6:8]} {ts[8:10]}:{ts[10:12]}"
                 if len(ts) >= 12
@@ -831,6 +832,13 @@ def module_ssl(target, timeout, ua, report):
     result["not_after"] = not_after_str
 
     now = datetime.now(UTC)
+    if not_before and not_before > now:
+        findings.append(
+            {
+                "severity": "HIGH",
+                "issue": f"Certificate not yet valid (valid from {not_before_str})",
+            }
+        )
     if not_after:
         days_left = (not_after - now).days
         result["days_until_expiry"] = days_left
