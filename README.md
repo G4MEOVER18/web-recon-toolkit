@@ -1,5 +1,7 @@
 # web-recon-toolkit
 
+> ***The Web Has No Perfect Disguise.***
+
 [![CI](https://github.com/G4MEOVER18/web-recon-toolkit/actions/workflows/python-lint.yml/badge.svg)](https://github.com/G4MEOVER18/web-recon-toolkit/actions/workflows/python-lint.yml)
 
 > **Umfassendes Web-Application-Reconnaissance-Toolkit für Penetrationstester**
@@ -13,6 +15,8 @@ Ein modulares Python-3-Tool ohne externe Abhängigkeiten für die initiale Recon
 ---
 
 ## Rechtlicher Hinweis / Legal Disclaimer
+
+> *Every Surface Leaves a Shadow.*
 
 **This tool is intended for authorized security assessments only.**  
 Running reconnaissance scans against targets you do not own or have explicit written permission to test is **illegal** in most jurisdictions. The author assumes no liability for misuse. Always obtain proper authorization before using this tool.
@@ -331,3 +335,7 @@ Falls dieses Tool dir bei einem Pentest Zeit gespart hat, freue ich mich über e
 ---
 
 *Nur mit Python-3-Standardbibliothek — kein pip nötig.*
+
+---
+
+<p align="center"><em>Know What Stands Before You.</em></p>
